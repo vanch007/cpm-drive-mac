@@ -1,8 +1,20 @@
-# MLXLocalSkydive v4.1.0
+# CPM Drive Mac (v4.1.0)
 
-**Open-source, 100% local Apple Silicon full-duplex voice & screen desktop agent** — packaged as a signed macOS `.app` bundle (`MLXLocalSkydive.app`) combining a resident **MiniCPM-o 5.5 (`fc_duplex`) Front Mouth**, a **multi-task `AgentBus` (`max_parallel=2`)**, **persistent SQLite hybrid memory**, **lazy stdio MCP bridge & guarded `claude`/`codex` worktree runner**, a **persistent scheduler**, **background non-focus-stealing `/computer-use` (`cua-driver`)**, **hybrid AX-first + visual zoom grounding**, and **SSRF/injection-guarded web search**.
+> *Formerly `MLXLocalSkydive` — v3.0+ migrated the core full-duplex engine from MLX to **MiniCPM-o 5.5** running on **`llama.cpp-omni` Metal**. MLX remains optional via `oMLX` for local `Qwen3-ASR` and 30B VLM background planning.*
+
+**Open-source, 100% local Apple Silicon full-duplex voice & screen desktop agent** — packaged as a signed macOS `.app` bundle (`MLXLocalSkydive.app`) combining a resident **MiniCPM-o 5.5 (`llama.cpp-omni` Metal, `fc_duplex`) Front Mouth**, optional **MLX sidecars** (`oMLX` `Qwen3-ASR-0.6B-8bit` & `30B VLM` planner), a **multi-task `AgentBus` (`max_parallel=2`)**, **persistent SQLite hybrid memory**, **lazy stdio MCP bridge & guarded `claude`/`codex` worktree runner**, a **persistent scheduler**, **background non-focus-stealing `/computer-use` (`cua-driver`)**, **hybrid AX-first + visual zoom grounding**, and **SSRF/injection-guarded web search**.
 
 > Verified on **Apple M3 Max (128 GB unified memory, macOS 27.4)** — **\$0/month, zero cloud APIs required**.
+
+---
+
+## Core Engine vs Optional MLX Sidecars
+
+| Layer | Runtime | Role | Required? |
+| --- | --- | --- | --- |
+| **Core Full-Duplex Agent** | **`llama.cpp-omni` (Metal)** · `MiniCPM-o 5.5 Q4_K_M` (`-c 32768`, `kv_surgery`, `fc_duplex`) | Live voice duplex, barge-in, 1.0/0.2 FPS screen co-watching, tool calls | **Yes** |
+| **Live ASR / Interpreter** | **Optional MLX** (`oMLX :8000` `Qwen3-ASR-0.6B-8bit`) | Rolling co-watch media transcript & Simultaneous Interpreter (`⌥T`) | Optional |
+| **Background VLM Planner** | **Optional MLX** (`oMLX :8000` 30B VLM) or any OpenAI-compatible API (`SKYDIVE_PLANNER_API_URL`) | Multi-step background planning & visual zoom grounding | Optional |
 
 ---
 
@@ -23,9 +35,9 @@
 
 | Unified Memory | Recommended Setup | Notes |
 | --- | --- | --- |
-| **16 GB** | `MiniCPM-o 5.5 Q4_K_M` + **Eco Mode ON** + optional external API planner (`SKYDIVE_PLANNER_API_URL`) | Best paired with `SKYDIVE_FOREGROUND_LEAN=1` (6 tools) to keep memory headroom tight. |
-| **24–32 GB** | `MiniCPM-o 5.5 Q4_K_M` + local `oMLX` `Qwen3-ASR-0.6B-8bit` | Enables Dual-Channel Co-Watching and Live Simultaneous Interpreter (`⌥T`) offline. |
-| **64–128 GB** | Full resident `MiniCPM-o 5.5` (`-c 32768`, `kv_surgery`) + local 30B VLM planner on `oMLX :8000` | Zero-cloud configuration tested end-to-end on M3 Max 128 GB (`10/10` E2E pass). |
+| **16 GB** | Core `MiniCPM-o 5.5 Q4_K_M` (`llama.cpp-omni` Metal) + **Eco Mode ON** + optional external API planner (`SKYDIVE_PLANNER_API_URL`) | Best paired with `SKYDIVE_FOREGROUND_LEAN=1` (6 tools) to keep memory headroom tight. |
+| **24–32 GB** | Core `MiniCPM-o 5.5 Q4_K_M` + optional local MLX `oMLX` `Qwen3-ASR-0.6B-8bit` | Enables Dual-Channel Co-Watching and Live Simultaneous Interpreter (`⌥T`) offline. |
+| **64–128 GB** | Full resident `MiniCPM-o 5.5` (`-c 32768`, `kv_surgery`) + optional local MLX 30B VLM planner on `oMLX :8000` | Zero-cloud configuration tested end-to-end on M3 Max 128 GB (`10/10` E2E pass). |
 
 ---
 
@@ -33,9 +45,9 @@
 
 ```text
 User Mic (16 kHz, AEC + Leak Gate) ──┐
-                                     ├─► MiniCPM-o 5.5 (Q4_K_M, -c 32768, kv_surgery, fc_duplex)
+                                     ├─► MiniCPM-o 5.5 (Q4_K_M, llama.cpp-omni Metal, -c 32768, kv_surgery)
 ScreenCaptureKit (1.0 / 0.2 FPS Eco) ┘      │   duplex voice · barge-in · 60-Unit Pulse UI
-System Audio (16 kHz, isolated) ──► oMLX Qwen3-ASR ──► MediaContext / Interpreter (⌥T + .md export)
+System Audio (16 kHz, isolated) ──► [opt. MLX oMLX Qwen3-ASR] ──► MediaContext / Interpreter (⌥T + .md export)
                                             │
         ┌───────────────────────────────────┼──────────────────────────────────────┐
         ▼                                   ▼                                      ▼
@@ -105,7 +117,7 @@ open ./MLXLocalSkydive.app
 ## Repository Structure
 
 ```text
-mlx-local-skydive/
+cpm-drive-mac/                # local clone/bundle target retains skydive/ & MLXLocalSkydive.app
 ├── skydive/
 │   ├── orchestrator.py       # Single-core duplex orchestrator (1,669 lines)
 │   ├── api_models.py         # Pydantic request schemas
