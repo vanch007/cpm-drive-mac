@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>MLXLocalSkydive</string>
+    <key>CFBundleExecutable</key>
+    <string>MLXLocalSkydive</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.vanchye.mlx-local-skydive</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>MLXLocalSkydive</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>4.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>8</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>MLXLocalSkydive automates permitted macOS apps (Calculator, Dictionary, Clock, Notes, TextEdit, Freeform, Chrome, Safari, Finder, Preview, Mail compose) with Tier 3 confirmation for sending or deleting.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>MLXLocalSkydive listens locally on Apple Silicon for voice commands and mid-sentence corrections.</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>MLXLocalSkydive captures computer audio separately from your microphone so it can co-watch videos with you without treating media audio as user commands.</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+</dict>
+</plist>
