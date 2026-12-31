@@ -1,0 +1,134 @@
+{
+  "timestamp": "2026-12-31T18:26:32+0800",
+  "passed": 10,
+  "failed": 0,
+  "suites": {
+    "1_health_and_capabilities": {
+      "ok": true,
+      "elapsed_ms": 296.5,
+      "detail": {
+        "version": "4.0.0",
+        "omni_init_ms": 7682.4,
+        "tools": 26,
+        "lean_tools": 6,
+        "coding_clis": [
+          "claude",
+          "codex"
+        ]
+      }
+    },
+    "2_reflex_and_safety": {
+      "ok": true,
+      "elapsed_ms": 1551.0,
+      "detail": {
+        "reflex_ms": 312.3,
+        "kill_403": true,
+        "pause_403": true,
+        "tier3_deny_403": true
+      }
+    },
+    "3_memory_hybrid_and_redaction": {
+      "ok": true,
+      "elapsed_ms": 7.6,
+      "detail": {
+        "fts_enabled": true,
+        "redacted": true,
+        "en_score": 0.9988,
+        "zh_score": 0.6885
+      }
+    },
+    "4_scheduler_live_fire": {
+      "ok": true,
+      "elapsed_ms": 2392.2,
+      "detail": {
+        "fired": true,
+        "elapsed_s": 2.38,
+        "schedule_id": "sch_ea81254e",
+        "one_shot_disabled": true
+      }
+    },
+    "5_mcp_bridge_and_injection": {
+      "ok": true,
+      "elapsed_ms": 36.0,
+      "detail": {
+        "tool_discovered": "echo",
+        "clean_call_ms": 0.3,
+        "injection_blocked": true,
+        "tainted_delta": 1
+      }
+    },
+    "6_cua_and_web_search": {
+      "ok": true,
+      "elapsed_ms": 2615.4,
+      "detail": {
+        "cua_apps": 18,
+        "cua_capture_ms": 211.7,
+        "cua_zoom_ms": 62.1,
+        "search_en_ms": null,
+        "search_zh_ms": null,
+        "fetch_ms": null,
+        "ssrf_blocked": true
+      }
+    },
+    "7_agent_bus_and_vlm_planner": {
+      "ok": true,
+      "elapsed_ms": 7056.1,
+      "detail": {
+        "task_id": "bus_1106dd2e",
+        "status": "completed",
+        "steps": 2,
+        "total_s": 7.06,
+        "summary": "MLX is Apple's array framework for Apple silicon."
+      }
+    },
+    "8_minicpm_typed_and_interpreter": {
+      "ok": true,
+      "elapsed_ms": 28534.6,
+      "detail": {
+        "typed_duplex": {
+          "elapsed_s": 8.41,
+          "audio_s": 2.16,
+          "text": "Seven times eight is fifty-six.",
+          "beats_seen": 4,
+          "timeline_grew": true
+        },
+        "interpreter": {
+          "voice": "Tingting",
+          "utterances": 3,
+          "audio_s": 4.83,
+          "first_audio_s": 5.46,
+          "zh_chars": 0,
+          "tempos": [
+            1.18,
+            1.22,
+            1.08
+          ],
+          "text": "The weather is very nice today. We are testing local LLM real-time translation. Testing the meaning feature."
+        }
+      }
+    },
+    "9_ui_dom_and_logs": {
+      "ok": true,
+      "elapsed_ms": 2019.6,
+      "detail": {
+        "assets_ok": true,
+        "live_dom_ok": true,
+        "capabilities_dom_ok": true,
+        "bridge_tracebacks": 0,
+        "ws_disconnected_errs": 0
+      }
+    },
+    "10_clean_state_and_protected": {
+      "ok": true,
+      "elapsed_ms": 248.0,
+      "detail": {
+        "clean_state": true,
+        "protected_ports": {
+          "8000": true,
+          "8765": true,
+          "8790": true
+        }
+      }
+    }
+  }
+}

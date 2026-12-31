@@ -1,0 +1,138 @@
+{
+  "version": "3.5.0",
+  "timestamp": "2026-12-30T14:01:25+0800",
+  "hardware": "Apple M3 Max 128 GB / macOS 27.4",
+  "avail_ram_gb_start": 58.31,
+  "avail_ram_gb_pre_omni": 58.19,
+  "suite1_cua_088": {
+    "target_app": "Google Chrome",
+    "list_apps_ms": 170.3,
+    "safe_app_count": 23,
+    "ax_capture_ms": 216.0,
+    "ax_elements": 16,
+    "shot_capture_ms": 284.0,
+    "shot_size": "1024x686",
+    "shot_b64_len": 169868,
+    "zoom_capture_ms": 65.2,
+    "zoom_size": "341x228",
+    "zoom_ok": true
+  },
+  "suite2_visual_grounding": {
+    "ok": true,
+    "found": true,
+    "x": 462,
+    "y": 170,
+    "confidence": 0.95,
+    "coordinate_space": {
+      "width": 1024,
+      "height": 686
+    },
+    "app": "Google Chrome",
+    "pid": 36633,
+    "window_id": 1534,
+    "model": "Muse-Glimmer-1.5-30B-Uncensored-oQ4e",
+    "capture_ms": 393.0,
+    "vlm_ms": 3206.2,
+    "elapsed_ms": 3599.7,
+    "zoomed": false,
+    "reason": "YouTube Search input in header",
+    "injection_blocked": false
+  },
+  "suite3_planner_multistep": {
+    "ok": true,
+    "status": "completed",
+    "model": "Muse-Glimmer-1.5-30B-Uncensored-oQ4e",
+    "steps": 3,
+    "total_ms": 10756.8,
+    "final_reply": "MiniCPM-o 5.5 search found MiniCPM5 on-device LLMs, while Chrome is showing “影视飓风2026相机颁奖！ - YouTube”.",
+    "tools_called": [
+      "web_search",
+      "computer_use"
+    ],
+    "proactive_events": [
+      {
+        "kind": "stage_completed",
+        "summary": "Step 1/5: Searching for MiniCPM-o 5.5."
+      },
+      {
+        "kind": "stage_completed",
+        "summary": "Step 2/5: Capturing Chrome window title."
+      },
+      {
+        "kind": "verified_terminal",
+        "summary": "MiniCPM-o 5.5 search found MiniCPM5 on-device LLMs, while Chrome is showing “影视飓风2026相机颁奖！ - YouTube”."
+      }
+    ]
+  },
+  "suite4_web_search": {
+    "en": {
+      "ok": true,
+      "provider": "bing_rss",
+      "count": 3,
+      "ms": 423.2,
+      "inj_blocked": false
+    },
+    "zh": {
+      "ok": true,
+      "provider": "bing_rss",
+      "count": 3,
+      "ms": 441.5,
+      "inj_blocked": false
+    },
+    "fetch_example": {
+      "ok": true,
+      "title": "Example Domain",
+      "ms": 453.0,
+      "inj_blocked": false
+    },
+    "ssrf_blocked_count": 3
+  },
+  "suite5_safety_and_cowatch": {
+    "injection_guard_us": {
+      "clean": {
+        "mean_us": 10.66,
+        "blocked": false,
+        "score": 0
+      },
+      "prompt_injection": {
+        "mean_us": 12.51,
+        "blocked": true,
+        "score": 0.99
+      },
+      "unicode_smuggling": {
+        "mean_us": 3.32,
+        "blocked": true,
+        "score": 0.8
+      }
+    },
+    "media_buffer_60segs": {
+      "total_segments": 60,
+      "rollover_chars": 1592
+    },
+    "idempotency_dedup": {
+      "first_allowed": true,
+      "duplicate_allowed": false,
+      "status": "already_done_or_running"
+    }
+  },
+  "suite6_minicpm_duplex": {
+    "ok": true,
+    "init_ms": 6415.1,
+    "decision_ms_samples": [
+      283.6,
+      155.8,
+      157.1
+    ],
+    "commit_ms_samples": [
+      693.5,
+      527.3,
+      534.8
+    ],
+    "standalone_events_sent": 1,
+    "standalone_events_acked": 1,
+    "acked_ids": [
+      "bench_sa_1"
+    ],
+    "units_sent": 3
+  }
+}
