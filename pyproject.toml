@@ -1,0 +1,26 @@
+[project]
+name = "mlx-local-skydive"
+version = "4.1.0"
+description = "Local Apple Silicon full-duplex voice & screen assistant powered by MiniCPM-o 5.5"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "pillow>=10.0.0",
+    "numpy>=1.26.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.30.0",
+    "websockets>=12.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+mlx = [
+    "mlx>=0.30.0",
+    "mlx-lm>=0.30.0",
+    "mlx-vlm>=0.4.0",
+    "transformers>=4.50.0",
+]
+
+[project.scripts]
+mlx-local-skydive = "skydive.orchestrator:main"
